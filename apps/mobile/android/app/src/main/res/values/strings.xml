@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Allegro Mobile</string>
+    <string name="title_activity_main">Allegro Mobile</string>
+    <string name="package_name">pl.thunderha.allegro_mobile</string>
+    <string name="custom_url_scheme">pl.thunderha.allegro_mobile</string>
+</resources>

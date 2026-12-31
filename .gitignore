@@ -1,0 +1,207 @@
+# ============================================================
+# 操作系统 & IDE（通用）
+# ============================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+.idea/
+.vscode/*
+.continue/
+.trae/
+!.vscode/extensions.json
+!.vscode/settings.json
+*.iml
+*.swp
+*.swo
+
+# ============================================================
+# 日志
+# ============================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================================
+# 环境变量（永远不要提交）
+# ============================================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# ============================================================
+# Node.js 通用依赖 & 缓存
+# ============================================================
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/
+.cache/
+.npminstall/
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+# 构建产物
+dist/
+dist-ssr/
+build/
+out/
+*.tsbuildinfo
+
+# ============================================================
+# Monorepo 工具
+# ============================================================
+.turbo/
+.nx/cache/
+.nx/workspace-data
+.rundo/
+*.local
+
+# 仅忽略根 lock 之外？——这里保留 lock 文件，全部提交
+# 若想忽略某个 workspace 的 lock，可单独加：
+# packages/*/package-lock.json
+
+# ============================================================
+# 前端（Vue 3 / Vite）
+# ============================================================
+.vite/
+coverage/
+*.local
+auto-imports.d.ts
+components.d.ts
+unplugin-icons.d.ts
+typed-router.d.ts
+
+# ============================================================
+# 后端（Node.js）
+# ============================================================
+# 若后端有 TypeScript 输出目录
+server/dist/
+server/build/
+
+# ============================================================
+# 桌面端 —— Electron（如使用 Electron）
+# ============================================================
+# electron-builder 输出
+apps/desktop/release/
+apps/desktop/out/
+apps/desktop/dist-electron/
+apps/desktop/dist/
+apps/desktop/*.dmg
+apps/desktop/*.exe
+apps/desktop/*.msi
+apps/desktop/*.AppImage
+apps/desktop/*.deb
+apps/desktop/*.rpm
+apps/desktop/*.snap
+
+# electron-vite / electron-forge 缓存
+apps/desktop/.electron-vite/
+apps/desktop/.forge/
+apps/desktop/.webpack/
+
+# 原生模块编译产物
+apps/desktop/**/*.node
+
+# 数据库 & 迁移临时文件
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+prisma/migrations/**/tmp/
+
+# PM2 / 进程管理
+.pm2/
+ecosystem.config.local.js
+
+# 上传/运行时生成文件
+uploads/
+tmp/
+temp/
+
+# ============================================================
+# 测试
+# ============================================================
+coverage/
+.nyc_output/
+*.lcov
+junit.xml
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ============================================================
+# Capacitor / 移动端（Android & iOS）
+# ============================================================
+# Capacitor 同步生成，可由 npm run build && npx cap sync 重建
+# Android
+apps/mobile/android/.gradle/
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/local.properties
+apps/mobile/android/key.properties
+apps/mobile/android/captures/
+apps/mobile/android/.idea/
+apps/mobile/android/app/release/
+apps/mobile/android/app/debug/
+
+# iOS
+apps/mobile/ios/App/Pods/
+apps/mobile/ios/App/build/
+apps/mobile/ios/DerivedData/
+apps/mobile/ios/*.xcworkspace/xcuserdata/
+apps/mobile/ios/*.xcodeproj/xcuserdata/
+apps/mobile/ios/*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Capacitor sync 复制的 Web 资源（每次 sync 会重建）
+apps/mobile/android/app/src/main/assets/public/
+apps/mobile/android/app/src/main/assets/capacitor.config.json
+apps/mobile/android/app/src/main/assets/capacitor.plugins.json
+apps/mobile/ios/App/App/public/
+apps/mobile/ios/App/App/capacitor.config.json
+apps/mobile/ios/App/App/capacitor.plugins.json
+
+# ============================================================
+# 签名与密钥（绝对禁止提交）
+# ============================================================
+*.jks
+*.keystore
+*.mobileprovision
+*.p12
+*.cer
+*.pfx
+
+# Capacitor 同步复制进去的 Web 资源（每次 sync 会重建）
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+
+# ============================================================
+# 测试
+# ============================================================
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ============================================================
+# 其他
+# ============================================================
+*.pid
+*.seed
+*.pid.lock
+.cache-loader/
+.vercel/
+.netlify/

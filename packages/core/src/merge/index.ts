@@ -1,0 +1,8 @@
+export { mergeField, sameMergeValue, normalizeMergeValue } from './field-merge'
+export type { MergeFieldInput, MergeSide } from './field-merge'
+export { buildConflict, dedupeConflicts, conflictsBlockSync } from './conflict'
+export type { BuildConflictInput } from './conflict'
+export { resolveConflict, applyResolutions, assertSyncCompletable } from './resolution'
+export type { ResolutionResult } from './resolution'
+export { mergeEntity, buildEntityCreateLog, filterPushableLogs } from './entity-merge'
+export type { MergeEntityInput, EntityMergeResult } from './entity-merge'

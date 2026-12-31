@@ -1,0 +1,12 @@
+{
+  "name": "allegro-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "typecheck": "pnpm --filter @allegro/core typecheck && pnpm --filter @allegro/desktop typecheck && pnpm --filter @allegro/mobile typecheck",
+    "test": "pnpm -r --if-present test",
+    "dev:desktop": "pnpm --filter @allegro/desktop dev",
+    "build:desktop": "pnpm --filter @allegro/desktop build"
+  }
+}

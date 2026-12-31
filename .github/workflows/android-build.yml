@@ -1,0 +1,55 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:          # 支持手动触发
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest    # 运行器已预装 Android SDK
+
+    steps:
+      - name: 1. 检出代码
+        uses: actions/checkout@v4
+
+      - name: 2. 安装 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9          # 与你本地 pnpm 主版本一致
+
+      - name: 3. 配置 Node.js 环境
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'  # Capacitor 9 要求 Node.js >= 24
+          cache: 'pnpm'        # 缓存 pnpm 依赖，加速后续构建
+          
+
+      - name: 4. 配置 Java JDK 环境
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'  # 与 Capacitor 9 或项目要求匹配
+
+      - name: 5. 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 6. 构建 mobile
+        run: pnpm --filter @allegro/mobile build
+
+      - name: 7. 同步 Capacitor 到 Android
+        run: pnpm --filter @allegro/mobile exec cap sync android
+      
+      - name: 8. Gradle 构建 Debug APK
+        run: |
+          cd apps/mobile/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: 9. 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk

@@ -2,9 +2,8 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    tags:
+      - 'v*'          # 只有推送 v 开头的 tag 才触发，如 v1.0.0
   workflow_dispatch:          # 支持手动触发
 
 jobs:
@@ -17,8 +16,6 @@ jobs:
 
       - name: 2. 安装 pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9          # 与你本地 pnpm 主版本一致
 
       - name: 3. 配置 Node.js 环境
         uses: actions/setup-node@v4

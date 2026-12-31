@@ -23,9 +23,16 @@ import './styles.css'
 // `@allegro/core/web` 不含 node:crypto，必须先注入纯 JS sha256 再打开任何 checksum 路径。
 installWebSha256()
 
-const app = createApp(App).use(IonicVue).use(createPinia())
+// 必须先 use(router)：路由的首次导航在安装后才开始，若把 use(router) 放进
+// isReady() 回调会互相等待（isReady 永不 resolve），导致 #app 一直不挂载白屏。
+const app = createApp(App).use(IonicVue).use(createPinia()).use(router)
 
-// @ionic/vue 要求路由就绪后再挂载，否则 IonRouterOutlet 首屏不渲染。
-void router.isReady().then(() => {
-  app.use(router).mount('#app')
-})
+// @ionic/vue 要求首次导航完成后再挂载，否则 IonRouterOutlet 首屏不渲染。
+void router
+  .isReady()
+  .then(() => {
+    app.mount('#app')
+  })
+  .catch((error: unknown) => {
+    console.error('[main] 路由初始化失败，应用未挂载', error)
+  })
